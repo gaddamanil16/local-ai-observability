@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  checkout:
+    image: python:3.11-slim
+    container_name: checkout
+    command: sh -c "pip install -r requirements.txt && python app.py"
+    volumes:
+      - ./services/checkout:/app
+    working_dir: /app
+    ports:
+      - "8080:8080"
+      - "8000:8000"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+
+  mcp-metrics:
+    image: python:3.11-slim
+    container_name: mcp-metrics
+    command: sh -c "pip install -r requirements.txt && python server.py"
+    volumes:
+      - ./mcp:/app
+    working_dir: /app
+    ports:
+      - "9002:9002"
