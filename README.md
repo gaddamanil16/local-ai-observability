@@ -86,4 +86,4 @@ local-ai-observability/
 - `GET /latency_histogram` – bucket distribution
 - `GET /query?query=<PromQL>` – custom PromQL query
 
-These are used by the LLM via the tool-calling flow in `ask_llm.py` / `ask_llm_advanced.py`.
+These are used by the LLM via the tool-calling flow in `ask_llm.py`.
